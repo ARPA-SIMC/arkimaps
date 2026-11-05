@@ -39,7 +39,7 @@ class RH2MMixin(RecipeTestCase):
 @recipe_tests("rh2m", models=("ERG5",))
 class RH2MERG5Mixin(RecipeTestCase):
     def test_dispatch(self) -> None:
-        self.fill_pantry(step=0)
+        self.fill_pantry(step=24)
 
         # Check that the right input was selected
         cpdec3h = self.kitchen.pantry.inputs.get("rh2m")
