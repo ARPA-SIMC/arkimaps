@@ -116,6 +116,9 @@ For a description of each subcommand:
 
 ## Informations about recipes
 
+Recipe filenames must end in `.yaml`, not `.yml`. Other filenames are skipped
+with a warning, except for static assets, Markdown documentation and hidden files.
+
 Inputs defined in a recipe are common to all the recipes.
 The same input name defined in more recipes results in an error.
 It's possible to create recipes without steps just for input definition.

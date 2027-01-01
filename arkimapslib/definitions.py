@@ -1,4 +1,5 @@
 # from __future__ import annotations
+import logging
 import os
 from pathlib import Path
 from typing import Any, Dict, List
@@ -9,6 +10,8 @@ from .config import Config
 from .flavours import Flavour
 from .inputs import Inputs
 from .recipes import Recipes
+
+log = logging.getLogger("arkimaps.definitions")
 
 
 class Definitions:
@@ -45,6 +48,14 @@ class Definitions:
             relpath = dirpath.relative_to(path)
             for fn in fnames:
                 if not fn.endswith(".yaml"):
+                    relfile = relpath / fn
+                    # Assets, generated Markdown and hidden metadata are expected here.
+                    if (
+                        relfile.parts[0] != "static"
+                        and relfile.suffix.lower() != ".md"
+                        and not any(part.startswith(".") for part in relfile.parts)
+                    ):
+                        log.warning("%s: ignoring file; recipe files must end in .yaml", dirpath / fn)
                     continue
                 with (dirpath / fn).open("rt") as fd:
                     recipe = yaml.load(fd, Loader=yaml.SafeLoader)
